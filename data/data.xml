@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_bookstore_loan" model="ir.sequence">
+        <field name="name">Emprunt</field>
+        <field name="code">bookstore.loan</field>
+        <field name="prefix">EMP/</field>
+        <field name="padding">5</field>
+    </record>
+
+    <!-- Emplacement frère de WH/Stock : un livre au Coin lecture n'est plus "disponible" en rayon -->
+    <record id="location_reading_corner" model="stock.location">
+        <field name="name">Coin lecture</field>
+        <field name="usage">internal</field>
+        <field name="location_id" ref="stock.stock_location_locations"/>
+    </record>
+    <record id="location_take_home" model="stock.location">
+        <field name="name">Emprunts à l'extérieur</field>
+        <field name="usage">internal</field>
+        <field name="location_id" ref="stock.stock_location_locations"/>
+    </record>
+</odoo>

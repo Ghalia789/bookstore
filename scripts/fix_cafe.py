@@ -1,0 +1,6 @@
+env = env(user=env.ref('base.user_admin').id)
+items = env['product.template'].search(['|', ('default_code', '=like', 'DR-%'), ('default_code', '=like', 'PA-%')])
+print("Cafe items:", len(items), "tracked:", len(items.filtered('is_storable')))
+items.write({'is_storable': False})
+env.cr.commit()
+print("Done.")

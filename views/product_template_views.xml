@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_bookstore" model="ir.ui.view">
+        <field name="name">product.template.form.bookstore</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_loans"
+                        icon="fa-exchange" invisible="loan_count == 0">
+                    <field name="loan_count" widget="statinfo" string="Emprunts"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Livre" name="bookstore_book">
+                    <group>
+                        <field name="isbn"/>
+                        <field name="author_ids" widget="many2many_tags"/>
+                        <field name="borrowed_count"/>
+                    </group>
+                    <separator string="Historique des emprunts"/>
+                    <field name="loan_ids" nolabel="1" readonly="1">
+                        <list default_order="id desc"
+                              decoration-warning="state == 'borrowed'" decoration-muted="state == 'returned'">
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="date_loan"/>
+                            <field name="date_due"/>
+                            <field name="date_return"/>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'draft'"
+                                   decoration-warning="state == 'borrowed'"
+                                   decoration-success="state == 'returned'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

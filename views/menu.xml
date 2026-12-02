@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bookstore_root" name="Bookstore" sequence="50"
+              groups="bookstore.group_bookstore_cashier,bookstore.group_bookstore_manager"/>
+
+    <menuitem id="menu_bookstore_dashboard" name="Tableau de bord" parent="menu_bookstore_root" sequence="5"/>
+    <menuitem id="menu_bookstore_dashboard_kpi" name="Accueil" parent="menu_bookstore_dashboard"
+              action="action_bookstore_dashboard_server" sequence="10"/>
+    <menuitem id="menu_bookstore_dashboard_where" name="Où sont les livres ?" parent="menu_bookstore_dashboard"
+              action="bookstore_quant_action" sequence="20"/>
+    <menuitem id="menu_bookstore_dashboard_moves" name="Historique des mouvements" parent="menu_bookstore_dashboard"
+              action="bookstore_move_action" sequence="30"/>
+    <menuitem id="menu_bookstore_dashboard_loans" name="Analyse des emprunts" parent="menu_bookstore_dashboard"
+              action="bookstore_loan_analysis_action" sequence="40"/>
+
+    <menuitem id="menu_bookstore_loans" name="Emprunts" parent="menu_bookstore_root"
+              action="bookstore_loan_action" sequence="10"/>
+    <menuitem id="menu_bookstore_authors" name="Auteurs" parent="menu_bookstore_root"
+              action="bookstore_author_action" sequence="20"/>
+</odoo>

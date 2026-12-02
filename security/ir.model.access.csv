@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bookstore_author_cashier,bookstore.author cashier,model_bookstore_author,group_bookstore_cashier,1,0,0,0
+access_bookstore_author_manager,bookstore.author manager,model_bookstore_author,group_bookstore_manager,1,1,1,1
+access_bookstore_loan_cashier,bookstore.loan cashier,model_bookstore_loan,group_bookstore_cashier,1,1,1,0
+access_bookstore_loan_manager,bookstore.loan manager,model_bookstore_loan,group_bookstore_manager,1,1,1,1
+access_bookstore_dashboard_cashier,bookstore.dashboard cashier,model_bookstore_dashboard,group_bookstore_cashier,1,1,1,1

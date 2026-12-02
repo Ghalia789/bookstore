@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_loan_ticket" model="ir.actions.report">
+        <field name="name">Ticket d'emprunt</field>
+        <field name="model">bookstore.loan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bookstore.report_loan_ticket</field>
+        <field name="report_file">bookstore.report_loan_ticket</field>
+        <field name="print_report_name">'Ticket-%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_bookstore_loan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_loan_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Ticket d'emprunt <span t-field="o.name"/></h2>
+                        <table class="table table-sm mt-4">
+                            <tr><th>Client</th><td><span t-field="o.partner_id"/></td></tr>
+                            <tr><th>Livre</th><td><span t-field="o.product_id"/></td></tr>
+                            <tr><th>Type d'emprunt</th><td><span t-field="o.loan_type"/></td></tr>
+                            <tr t-if="o.product_id.product_tmpl_id.isbn">
+                                <th>ISBN</th><td><span t-field="o.product_id.product_tmpl_id.isbn"/></td>
+                            </tr>
+                            <tr><th>Date d'emprunt</th><td><span t-field="o.date_loan"/></td></tr>
+                            <tr><th>Retour prévu</th><td><span t-field="o.date_due"/></td></tr>
+                            <tr><th>État</th><td><span t-field="o.state"/></td></tr>
+                        </table>
+                        <p t-if="o.loan_type == 'on_site'" class="mt-4">
+                            Merci de rapporter le livre au Coin lecture aujourd'hui.
+                        </p>
+                        <p t-if="o.loan_type == 'take_home'" class="mt-4">
+                            Merci de rapporter le livre au Coin lecture avant la date prévue.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

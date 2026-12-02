@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_bookstore" model="ir.module.category">
+        <field name="name">Bookstore</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_bookstore_cashier" model="res.groups">
+        <field name="name">Caissier</field>
+        <field name="category_id" ref="module_category_bookstore"/>
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('stock.group_stock_user')),
+            (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record id="group_bookstore_manager" model="res.groups">
+        <field name="name">Gérant</field>
+        <field name="category_id" ref="module_category_bookstore"/>
+        <field name="implied_ids" eval="[(4, ref('group_bookstore_cashier'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

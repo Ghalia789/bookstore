@@ -1,0 +1,22 @@
+{
+    'name': 'Bookstore - Café / Librairie',
+    'version': '18.0.1.0.0',
+    'summary': "Gestion des livres, des auteurs et de l'emprunt au Coin lecture",
+    'category': 'Inventory',
+    'author': 'Ghalia Bellalouna',
+    'license': 'LGPL-3',
+    'depends': ['base', 'mail', 'product', 'stock', 'sale'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/data.xml',
+        'views/bookstore_author_views.xml',
+        'views/product_template_views.xml',
+        'views/bookstore_loan_views.xml',
+        'views/dashboard_views.xml',
+        'views/menu.xml',
+        'report/loan_report.xml',
+    ],
+    'application': True,
+    'installable': True,
+}
